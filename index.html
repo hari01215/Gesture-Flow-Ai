@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Fruit Ninja</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Hands CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- Main Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Hidden Video element for MediaPipe -->
+    <video id="webcamVideo" autoplay playsinline style="display:none;"></video>
+
+    <!-- UI Overlay Layer -->
+    <div id="uiLayer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen hidden">
+            <h1 class="neon-title">Anti-Gravity<br>Fruit Ninja</h1>
+            <button id="btnStart" class="neon-button blue">START GAME</button>
+            <button id="btnDifficulty" class="neon-button cyan">DIFFICULTY</button>
+        </div>
+
+        <!-- Difficulty Menu -->
+        <div id="difficultyMenu" class="screen hidden">
+            <h2 class="neon-subtitle">Select Difficulty</h2>
+            <button class="neon-button green diff-btn" data-diff="Easy">Easy</button>
+            <button class="neon-button blue diff-btn" data-diff="Medium">Medium</button>
+            <button class="neon-button orange diff-btn" data-diff="Hard">Hard</button>
+            <button class="neon-button pink diff-btn" data-diff="Extreme">Extreme Anti-Gravity</button>
+            <button id="btnBackToMenu" class="neon-button gray" style="margin-top: 30px;">Back</button>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="gameOverMenu" class="screen hidden">
+            <h1 class="neon-title red">GAME OVER</h1>
+            <div id="gameOverStats">
+                <p>Score: <span id="goScore">0</span></p>
+                <p>High Score: <span id="goHighScore">0</span></p>
+            </div>
+            <button id="btnRestart" class="neon-button blue mt-4">PLAY AGAIN</button>
+            <button id="btnGameOverToMenu" class="neon-button gray">MAIN MENU</button>
+        </div>
+        
+        <!-- Webcam Preview -->
+        <div id="webcamPreview" class="hidden">
+            <canvas id="previewCanvas"></canvas>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="screen">
+            <h2 class="neon-subtitle blink" id="loadingText">Loading Hand Tracking AI...</h2>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="js/settings.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/fruit.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/handTracker.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

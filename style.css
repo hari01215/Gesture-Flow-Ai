@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#uiLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through by default */
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 5, 20, 0.85); /* Dark overlay for menus */
+    pointer-events: auto; /* Catch clicks in menus */
+    transition: opacity 0.3s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Typography */
+.neon-title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #fff;
+    text-shadow: 
+        0 0 10px rgba(0,255,255,0.8),
+        0 0 20px rgba(0,255,255,0.8),
+        0 0 40px rgba(0,255,255,0.5);
+}
+
+.neon-title.red {
+    text-shadow: 
+        0 0 10px rgba(255,50,50,0.8),
+        0 0 20px rgba(255,50,50,0.8),
+        0 0 40px rgba(255,50,50,0.5);
+}
+
+.neon-subtitle {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #0ff;
+    text-shadow: 0 0 10px rgba(0,255,255,0.8);
+}
+
+.blink {
+    animation: blinker 1.5s linear infinite;
+}
+
+@keyframes blinker {
+    50% { opacity: 0.3; }
+}
+
+/* Buttons */
+.neon-button {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 15px 40px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+}
+
+.neon-button:hover {
+    transform: scale(1.05);
+}
+
+.neon-button.blue {
+    border-color: #0096ff;
+    box-shadow: 0 0 10px #0096ff inset, 0 0 10px #0096ff;
+    text-shadow: 0 0 5px #0096ff;
+}
+.neon-button.blue:hover { background: rgba(0, 150, 255, 0.2); }
+
+.neon-button.cyan {
+    border-color: #0ff;
+    box-shadow: 0 0 10px #0ff inset, 0 0 10px #0ff;
+    text-shadow: 0 0 5px #0ff;
+}
+.neon-button.cyan:hover { background: rgba(0, 255, 255, 0.2); }
+
+.neon-button.green {
+    border-color: #32ff64;
+    box-shadow: 0 0 10px #32ff64 inset, 0 0 10px #32ff64;
+    text-shadow: 0 0 5px #32ff64;
+}
+.neon-button.green:hover { background: rgba(50, 255, 100, 0.2); }
+
+.neon-button.orange {
+    border-color: #ff9600;
+    box-shadow: 0 0 10px #ff9600 inset, 0 0 10px #ff9600;
+    text-shadow: 0 0 5px #ff9600;
+}
+.neon-button.orange:hover { background: rgba(255, 150, 0, 0.2); }
+
+.neon-button.pink {
+    border-color: #ff3296;
+    box-shadow: 0 0 10px #ff3296 inset, 0 0 10px #ff3296;
+    text-shadow: 0 0 5px #ff3296;
+}
+.neon-button.pink:hover { background: rgba(255, 50, 150, 0.2); }
+
+.neon-button.gray {
+    border-color: #888;
+    box-shadow: 0 0 10px #888 inset, 0 0 10px #888;
+    text-shadow: 0 0 5px #888;
+}
+.neon-button.gray:hover { background: rgba(136, 136, 136, 0.2); }
+
+/* Game Over Stats */
+#gameOverStats {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+#gameOverStats p {
+    margin: 10px 0;
+}
+
+/* HUD styles (if we do DOM HUD instead of canvas, but canvas is usually faster. We'll stick to canvas for HUD like python) */
+
+/* Webcam Preview */
+#webcamPreview {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 160px;
+    height: 120px;
+    border: 2px solid #0096ff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #0096ff;
+    overflow: hidden;
+}
+#previewCanvas {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1); /* mirror */
+}
